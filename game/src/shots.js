@@ -51,11 +51,13 @@ export function stageShot(name, world) {
     state.time = DAY_SECONDS * 0.8; // deep night
     state.phaseName = 'night';
     placePlayerNear(state, tree, 60, 40);
-    buildFire(state, state.player.x + 130, state.player.y - 60);
-    state.structures.push({ kind: 'wall', x: state.player.x - 120, y: state.player.y + 90, hp: 60 });
-    placeWolf(state, state.player.x + 330, state.player.y - 140);
-    placeWolf(state, state.player.x + 420, state.player.y + 120);
-    placeWolf(state, state.player.x - 380, state.player.y - 220);
+    buildFire(state, state.player.x + 110, state.player.y - 50);
+    state.structures.push({ kind: 'wall', x: state.player.x - 100, y: state.player.y + 80, hp: 60 });
+    state.structures.push({ kind: 'trap', x: state.player.x + 40, y: state.player.y + 140, armed: true });
+    placeWolf(state, state.player.x + 260, state.player.y - 110);
+    placeWolf(state, state.player.x + 300, state.player.y + 130);
+    placeWolf(state, state.player.x - 280, state.player.y - 150);
+    state.wolves[0].hp = 55; // wounded: shows a red health bar above the nearest wolf
     state.inv = { wood: 4, stone: 2, berry: 5, meat: 2, cooked: 1, cookedMeat: 0 };
     state.player.health = 64;
     state.player.hunger = 41;
@@ -71,7 +73,9 @@ export function stageShot(name, world) {
     state.phaseName = 'dusk';
     placePlayerNear(state, bush, 70, 30);
     buildFire(state, state.player.x + 140, state.player.y - 40);
-    placeWolf(state, state.player.x + 430, state.player.y - 160);
+    state.structures.push({ kind: 'wall', x: state.player.x - 110, y: state.player.y + 90, hp: 60 });
+    state.structures.push({ kind: 'trap', x: state.player.x + 90, y: state.player.y + 130, armed: true });
+    placeWolf(state, state.player.x - 300, state.player.y - 140);
     state.inv = { wood: 6, stone: 4, berry: 9, meat: 2, cooked: 0, cookedMeat: 0 };
     state.player.health = 88;
     state.player.hunger = 63;
@@ -86,8 +90,9 @@ export function stageShot(name, world) {
     state.time = DAY_SECONDS * 0.995; // first light of the fifth dawn, nearly full morning
     state.phaseName = 'dawn';
     placePlayerNear(state, tree, 60, 40);
-    buildFire(state, state.player.x + 130, state.player.y - 60);
-    state.structures.push({ kind: 'wall', x: state.player.x - 120, y: state.player.y + 90, hp: 45 });
+    buildFire(state, state.player.x + 110, state.player.y - 50);
+    state.structures.push({ kind: 'wall', x: state.player.x - 100, y: state.player.y + 80, hp: 45 });
+    state.structures.push({ kind: 'trap', x: state.player.x + 70, y: state.player.y + 130, armed: true });
     state.inv = { wood: 3, stone: 1, berry: 2, meat: 0, cooked: 2, cookedMeat: 1 };
     state.player.health = 71;
     state.player.hunger = 58;
@@ -104,9 +109,10 @@ export function stageShot(name, world) {
   state.time = DAY_SECONDS * 0.17;
   state.phaseName = 'day';
   placePlayerNear(state, tree, 70, 50);
-  buildFire(state, state.player.x + 150, state.player.y - 70);
-  state.structures.push({ kind: 'wall', x: state.player.x - 130, y: state.player.y + 100, hp: 60 });
-  placeWolf(state, state.player.x + 460, state.player.y - 180);
+  buildFire(state, state.player.x + 110, state.player.y - 50);
+  state.structures.push({ kind: 'wall', x: state.player.x - 100, y: state.player.y + 80, hp: 60 });
+  state.structures.push({ kind: 'trap', x: state.player.x + 60, y: state.player.y + 120, armed: true });
+  placeWolf(state, state.player.x + 280, state.player.y - 120);
   if (rock) rock.hits = 2; // a half-worked rock: something gathered
   if (bush) bush.hits = 1; // a half-picked bush
   state.inv = { wood: 8, stone: 5, berry: 6, meat: 0, cooked: 1, cookedMeat: 0 };
