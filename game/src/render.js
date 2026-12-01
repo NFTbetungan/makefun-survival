@@ -226,6 +226,14 @@ export function createRenderer(canvas) {
   }
 
   function drawFire(x, y, s) {
+    // Warm glow even in daylight, so the campfire reads as a light source.
+    const glow = ctx.createRadialGradient(x, y - 6, 4, x, y - 6, 90);
+    glow.addColorStop(0, 'rgba(255,160,40,0.18)');
+    glow.addColorStop(1, 'rgba(255,160,40,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y - 6, 90, 0, Math.PI * 2);
+    ctx.fill();
     const flick = Math.sin(s.flame * 2.2) * 3;
     ctx.fillStyle = '#6e6e75';
     for (let i = 0; i < 6; i += 1) {
@@ -310,6 +318,14 @@ export function createRenderer(canvas) {
     const bob = p.moving ? Math.sin(p.walkPhase) * 2 : 0;
     const blink = p.invuln > 0 && Math.floor(p.invuln * 12) % 2 === 0;
     if (blink) ctx.globalAlpha = 0.45;
+    // A soft gold halo, so the survivor reads at a glance in a still frame.
+    const glow = ctx.createRadialGradient(x, y, 4, x, y, 40);
+    glow.addColorStop(0, 'rgba(255,210,63,0.20)');
+    glow.addColorStop(1, 'rgba(255,210,63,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(x, y, 40, 0, Math.PI * 2);
+    ctx.fill();
     // Shadow, cloak, hood, face, and the axe over one shoulder.
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath();
@@ -398,7 +414,11 @@ export function createRenderer(canvas) {
     ctx.lineTo(hx + 2, y - 8);
     ctx.closePath();
     ctx.fill();
-    circle(hx + 3, y - 4, 1.6, '#ff4d4d');
+    // Glowing eyes, so the threat reads even at the edge of the firelight.
+    ctx.fillStyle = 'rgba(255,77,77,0.35)';
+    circle(hx + 2, y - 5, 5, 'rgba(255,77,77,0.35)');
+    circle(hx + 6, y - 5, 2.2, '#ff5a4d');
+    circle(hx + 0, y - 5, 2.2, '#ff5a4d');
     ctx.strokeStyle = PALETTE.wolfDark;
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -504,8 +524,8 @@ export function createRenderer(canvas) {
     const p = state.player;
     const phase = phaseAt(state.time);
     // Top-left: health, hunger, day and the clock.
-    drawBar(36, 26, 220, 18, p.health / 100, PALETTE.health, `${Math.ceil(p.health)}`, 'heart');
-    drawBar(36, 58, 220, 18, p.hunger / 100, PALETTE.hunger, `${Math.ceil(p.hunger)}`, 'berry');
+    drawBar(36, 26, 220, 18, p.health / 100, PALETTE.health, `Health ${Math.ceil(p.health)}`, 'heart');
+    drawBar(36, 58, 220, 18, p.hunger / 100, PALETTE.hunger, `Hunger ${Math.ceil(p.hunger)}`, 'berry');
     roundPanel(16, 92, 240, 44, 10);
     const isNight = phase.name === 'night';
     circle(40, 114, 11, isNight ? '#d8d8e8' : '#ffd23f');
@@ -588,7 +608,7 @@ export function createRenderer(canvas) {
   }
 
   function drawEnd(state, won) {
-    ctx.fillStyle = won ? 'rgba(20,30,12,0.6)' : 'rgba(20,8,8,0.62)';
+    ctx.fillStyle = won ? 'rgba(20,30,12,0.45)' : 'rgba(20,8,8,0.62)';
     ctx.fillRect(0, 0, cw, ch);
     const cx = cw / 2;
     if (won) {
